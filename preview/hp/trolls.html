@@ -1,0 +1,35 @@
+---
+layout: false
+permalink: "hp/trolls.html"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Trolls</title>
+<style>
+  html,body{height:100%;margin:0;background:#000}
+  body{display:grid;place-items:center;overflow:hidden;cursor:pointer}
+  video{width:100vw;height:100vh;height:100dvh;object-fit:contain;display:block}
+  body.idle{cursor:none}
+</style>
+</head>
+<body>
+  <!-- the moving painting: plays on its own, on a loop, with no sound. Tap or click to go full screen. -->
+  <video src="../assets/hp/trolls.mp4" poster="../assets/hp/trolls-poster.webp" autoplay muted loop playsinline aria-label="Trolls, an animated painting"></video>
+  <script>
+    const v = document.querySelector("video");
+    v.play().catch(() => {});   // some browsers need a nudge even when muted
+    document.body.addEventListener("click", () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else document.documentElement.requestFullscreen?.().catch(() => {});
+      v.play().catch(() => {});
+    });
+    let t; const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(() => document.body.classList.add("idle"), 2500); };
+    addEventListener("mousemove", wake); wake();
+  </script>
+</body>
+</html>
