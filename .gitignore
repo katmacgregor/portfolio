@@ -11,3 +11,6 @@ drafts/
 scripts/
 # local only: unstamped doodle originals, full .ttf/.otf font files
 private/
+# local only: personal agent instructions
+AGENTS.local.md
+CLAUDE.local.md

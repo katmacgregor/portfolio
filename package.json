@@ -4,7 +4,7 @@
   "description": "Static portfolio built with Eleventy. Pages and layouts live in preview/, the built site goes to dist/.",
   "scripts": {
     "start": "eleventy --serve",
-    "build": "eleventy",
+    "build": "rm -rf dist && eleventy",
     "deploy": "npm run build && gh-pages -d dist --dotfiles",
     "lock-points": "node scripts/lock-points.mjs"
   },
