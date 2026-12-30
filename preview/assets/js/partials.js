@@ -469,18 +469,23 @@ function buildRiseHeading() {
   if (!h1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const text = h1.textContent;
   h1.setAttribute("aria-label", text);
-  const clip = document.createElement("span");
-  clip.className = "rise-clip";
-  clip.setAttribute("aria-hidden", "true");
-  text.split("").forEach((ch, i) => {
-    const s = document.createElement("span");
-    s.className = "rise-char";
-    s.style.setProperty("--i", i);
-    s.textContent = ch === " " ? "\u00a0" : ch;
-    clip.appendChild(s);
-  });
   h1.textContent = "";
-  h1.appendChild(clip);
+  let i = 0;
+  // One clip per word, so a long title wraps between words and never inside one.
+  text.trim().split(/\s+/).forEach((word, w) => {
+    if (w) { h1.append(" "); i++; }
+    const clip = document.createElement("span");
+    clip.className = "rise-clip";
+    clip.setAttribute("aria-hidden", "true");
+    [...word].forEach((ch) => {
+      const s = document.createElement("span");
+      s.className = "rise-char";
+      s.style.setProperty("--i", i++);
+      s.textContent = ch;
+      clip.appendChild(s);
+    });
+    h1.appendChild(clip);
+  });
 }
 
 // Banner fades must start after the page is actually on screen: a class added before the first
