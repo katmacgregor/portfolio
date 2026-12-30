@@ -575,11 +575,16 @@ section { padding: 40px 0; }
    short gallery blurbs. */
 .work-entry { display: flex; gap: 32px; align-items: center; margin: 40px 0; }
 .work-entry__media { flex: 1; min-width: 0; width: 100%; }
-.work-entry__media img, .work-entry__media video, .work-entry__media {
+.work-entry__media img, .work-entry__media video {
   aspect-ratio: 4/3; object-fit: cover; object-position: top; display: block;
 }
 .work-entry__text { flex: 1; min-width: 0; }
 .work-entry__text p { font-size: 17px; line-height: 1.75; margin: 0; color: var(--text-primary); }
+
+/* Full-width media needs more room before the next row than the row margin gives. */
+@media (min-width: 641px) {
+  .work-entry__media--spaced { margin-bottom: 80px; }
+}
 
 /* Transparent PNG/WebP assets (illustrations, sprite sheets) shouldn't
    get the dark photo-placeholder background, it shows through the
@@ -599,9 +604,13 @@ section { padding: 40px 0; }
    diagram, or wireframe instead of a photo/video, sized to its own
    container instead of the fixed 4/3 crop used for img/video. */
 .work-entry__media--stage {
+  aspect-ratio: 4/3;
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
   padding: 24px;
+}
+@media (max-width: 640px) {
+  .work-entry__media--stage { aspect-ratio: auto; }   /* stacked: no gap above the text */
 }
 .work-entry__media--stage svg { display: block; width: 100%; height: auto; }
 .work-entry__media.work-entry__media--stage img {
@@ -746,7 +755,7 @@ footer.site-footer {
 
 .work-header, .extra-header { padding-top: 20px; }
 .work-header__back, .extra-header__back { font-size: 12px; color: var(--text-muted); display: inline-block; margin-bottom: 24px; }
-.work-header h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; font-size: 34px; margin: 0 0 6px; }
+.work-header h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; font-size: 34px; line-height: 1.1; margin: 7px 0 13px; }
 /* heading letters rise in from below, staggered like the hero rotator (letters built in partials.js) */
 html.has-js:not(.rise-ready) .work-header h1 { visibility: hidden; }
 .rise-clip { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.14em; }
@@ -862,6 +871,7 @@ html.has-js:not(.rise-ready) .work-header h1 { visibility: hidden; }
   object-position: center;
 }
 .work-media--pair { display: flex; gap: 12px; margin: 32px 0; }
+.work-media--pair + .work-entry__text { margin-top: 56px; }
 .work-media--pair > img, .work-media--pair > video { flex: 1; min-width: 0; aspect-ratio: 4/3; object-fit: fill; object-position: top; }
 @media (max-width: 640px) {   /* phones: stack the pair at full width */
   .work-media--pair { flex-direction: column; }
@@ -1070,6 +1080,12 @@ body.lightbox-locked { overflow: hidden; }
 .work-prev, .work-pagination .work-next {
   display: flex; align-items: baseline; gap: 8px;
   padding: 0; border-top: none; margin-top: 0;
+}
+
+/* phones: taller tap areas; the negative margins keep the layout where it was */
+@media (max-width: 640px) {
+  .work-header__back { padding: 12px 12px 12px 0; margin: -12px 0 12px; }
+  .work-prev, .work-pagination .work-next { padding: 12px 0; margin: -12px 0; }
 }
 
 /* SCROLL REVEAL — items fade up once as they enter the viewport (partials.js adds is-visible).
