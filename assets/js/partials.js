@@ -530,3 +530,23 @@ document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.classList.add("rise-ready");
 });
 })();
+
+// Opened as an installed app, the site saves itself for offline use (sw.js). Browser tabs only join in
+// where that copy already exists, so it stays current there too; everyone else downloads nothing extra.
+(function () {
+  const worker = navigator.serviceWorker;
+  if (!worker) return;
+  const installed = navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
+  if (!installed && !worker.controller) return;
+
+  const ASK_EVERY = 15000;
+  window.addEventListener("load", async () => {
+    if (installed && navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    await worker.register("/sw.js", { updateViaCache: "none" });
+    const ask = async () => (await worker.ready).active.postMessage("save");
+    const timer = setInterval(ask, ASK_EVERY);
+    worker.addEventListener("message", (e) => { if (e.data === "saved") clearInterval(timer); });
+    worker.startMessages();
+    ask();
+  });
+})();
