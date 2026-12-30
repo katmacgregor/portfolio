@@ -29,6 +29,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
+  // Kept out of the HTML to hide it from spam bots. The host would otherwise scramble it differently on
+  // every request, and the page would never match the hash sw.js checks.
+  document.querySelectorAll('[data-email]').forEach((link) => {
+    const address = `${link.dataset.email}@katrinamacgregor.com`;
+    link.href = `mailto:${address}`;
+    link.querySelector('span').textContent = address;
+  });
+
   const toTop = document.querySelector('.footer-top');
   if (toTop) {
     toTop.addEventListener('click', () => {

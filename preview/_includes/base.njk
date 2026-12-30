@@ -61,7 +61,7 @@
 </head>
 <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}{% if bodyAttrs %} {{ bodyAttrs | safe }}{% endif %}>
 
-<!-- fancy meeting you here. if you're looking to find me, let's chat -- hello@katrinamacgregor.com -->
+<!-- fancy meeting you here. if you're looking to find me, let's chat -- {{ site.url }}/#contact -->
 
 {% include "nav.njk" %}
 {{ content | safe }}
